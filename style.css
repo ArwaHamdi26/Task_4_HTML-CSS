@@ -1,0 +1,181 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9f5ee;
+    font-family: Arial, sans-serif;
+    padding: 16px;
+}
+
+.outer-frame {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 16px;
+    border-radius: 22px;
+    border: 4px solid #38d9a9;
+    background: linear-gradient(90deg, #e6fcf5 0%, #c3fae8 50%, #96f2d7 100%);
+    box-shadow: 0 0 18px rgba(153, 25, 142, 0.8);
+}
+
+@keyframes outerFrameHoverSequence {
+    0% {
+        transform: skewX(0deg) scale(1);
+    }
+
+    50% {
+        transform: skewX(12deg) scale(1);
+    }
+
+    100% {
+        transform: skewX(0deg) scale(0.65);
+    }
+}
+
+.outer-frame:hover {
+    animation: outerFrameHoverSequence 3s ease forwards;
+}
+
+.text-panel {
+    flex: 0 0 34%;
+    display: flex;
+    border: 2px solid #212529;
+    border-radius: 14px;
+    background: #f8f9fa;
+
+    overflow-x: scroll;
+    overflow-y: hidden;
+}
+
+.textcol {
+    background: #fff9db;
+    color: #212529;
+    border-right: 2px solid #212529;
+    padding-left: 15px;
+    line-height: 1.5;
+}
+
+.text-col-center {
+    background: #fff9db;
+    color: #212529;
+    border-right: 2px solid #212529;
+}
+
+.gallery-panel {
+    border: 5px solid blue;
+    border-radius: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 14px;
+    height: 650px;
+    overflow: hidden;
+    overflow-y: scroll;
+}
+
+.gallery-row {
+    display: contents;
+    gap: 14px;
+}
+
+.photo-card {
+    flex: 1 1 calc(25% - 24px);
+    aspect-ratio: 1 / 1;
+    border: 3px solid blue;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ffffff;
+    margin: 10px 12px;
+    box-shadow: 0 0 18px rgba(153, 25, 142, 0.8);
+    transition: transform 0.9s ease, border-style 0.9s ease, box-shadow 0.9s ease;
+}
+
+.photo-card:hover {
+    transform: scale(1.2);
+}
+
+@media (max-width: 1050px) {
+    .photo-card {
+        flex: 1 1 calc(33.333% - 24px);
+    }
+}
+
+@media (max-width: 850px) {
+    .outer-frame {
+        flex-direction: row;
+    }
+
+    .text-panel {
+        flex: 0 0 34%;
+        width: auto;
+    }
+
+    .textcol {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 6px 4px;
+        font-size: 11px;
+        line-height: 1.25;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    .textcol mark {
+        display: inline;
+        padding: 0 1px;
+    }
+
+    .photo-card {
+        flex: 1 1 calc(50% - 24px);
+        width: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .text-panel {
+        flex: 0 0 36%;
+    }
+
+    .textcol {
+        padding: 4px 3px;
+        font-size: 9px;
+        line-height: 1.2;
+    }
+
+    .photo-card {
+        flex: 0 0 calc(100% - 24px);
+        max-width: 220px;
+        margin: 18px auto;
+        transform: rotate(18deg) skewX(10deg);
+    }
+
+    .photo-card:hover {
+        transform: rotate(0deg) skewX(0deg) scale(1.15);
+        border-style: dashed;
+        box-shadow: 0 0 18px rgba(255, 0, 0, 0.85);
+    }
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+mark {
+    background-color: red;
+    color: #000;
+    padding: 0 4px;
+    border-radius: 2px;
+}
